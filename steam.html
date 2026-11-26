@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蒸気と商い アップデート | PONSWORLD</title>
+<meta name="description" content="PONSWORLD の新コンテンツ「蒸気工房・蒸気機関車・物件・お店」の遊び方。">
+<meta property="og:title" content="蒸気と商い アップデート | PONSWORLD">
+<meta property="og:description" content="蒸気工房・蒸気機関車・物件・お店の遊び方をまとめました。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#201812">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1b2142;      /* 夜空の藍：背景 */
+  --night-deep:#121731; /* 夜空の奥 */
+  --vellum:#efe2c2;     /* 羊皮紙：本文の紙 */
+  --vellum-edge:#d8c49a;
+  --ink:#2b2216;        /* 墨：紙の上の文字 */
+  --ink-soft:#5c4c35;
+  --gold:#d6b35c;       /* 金箔：見出し・飾り */
+  --gold-deep:#a8822f;
+  --crimson:#9c2f3a;    /* 紅：注意 */
+  --arcane:#2f8f86;     /* 秘術の碧：魔法・リンク */
+  --star:#f6edd2;
+  --radius-page:6px;
+  --font-title:"Cinzel Decorative","Shippori Mincho B1",serif;
+  --font-head:"Shippori Mincho B1",serif;
+  --font-latin:"Cinzel","Shippori Mincho B1",serif;
+  --font-body:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.8;
+  color:var(--star);
+  background:
+    radial-gradient(1px 1px at 12% 18%,rgba(246,237,210,.8) 50%,transparent 51%),
+    radial-gradient(1px 1px at 72% 9%,rgba(246,237,210,.6) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 38% 42%,rgba(246,237,210,.5) 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 61%,rgba(246,237,210,.6) 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 77%,rgba(246,237,210,.5) 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 64% 88%,rgba(246,237,210,.4) 50%,transparent 51%),
+    linear-gradient(180deg,var(--night-deep) 0%,var(--night) 40%,var(--night-deep) 100%);
+  background-attachment:fixed;
+}
+a{color:var(--arcane)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+img{max-width:100%;display:block}
+
+/* ---------- 表紙 ---------- */
+.cover{
+  min-height:88vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:64px 20px 48px;
+  position:relative;
+  overflow:hidden;
+}
+.cover::before{ /* 魔法陣 */
+  content:"";
+  position:absolute;
+  width:min(720px,140vw);aspect-ratio:1;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:1px solid rgba(214,179,92,.25);
+  box-shadow:inset 0 0 0 18px rgba(214,179,92,.04),inset 0 0 0 19px rgba(214,179,92,.22),inset 0 0 0 64px rgba(214,179,92,.03),inset 0 0 0 65px rgba(214,179,92,.15);
+  animation:turn 120s linear infinite;
+}
+@keyframes turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cover::before{animation:none}}
+.cover-inner{position:relative;max-width:640px}
+.crest{
+  width:92px;height:92px;margin:0 auto 18px;
+  border:2px solid var(--gold);
+  transform:rotate(45deg);
+  display:grid;place-items:center;
+  background:rgba(18,23,49,.7);
+}
+.crest span{transform:rotate(-45deg);font-family:var(--font-latin);color:var(--gold);font-size:30px}
+.cover .kicker{font-family:var(--font-latin);letter-spacing:.3em;color:var(--gold);font-size:14px;margin:0 0 6px}
+.cover h1{
+  font-family:var(--font-head);
+  font-weight:800;
+  font-size:clamp(40px,8vw,76px);
+  line-height:1.15;
+  margin:0;
+  color:var(--star);
+  text-shadow:0 0 24px rgba(214,179,92,.35);
+}
+.cover .world{
+  font-family:var(--font-title);
+  font-size:clamp(22px,4.2vw,34px);
+  color:var(--gold);
+  margin:10px 0 22px;
+}
+.cover .lead{font-size:17px;color:#d9d2bd;margin:0 auto 30px;max-width:30em}
+.cover .open{
+  display:inline-block;
+  font-family:var(--font-head);
+  font-weight:600;
+  font-size:18px;
+  color:var(--night-deep);
+  background:linear-gradient(180deg,#e8c879,var(--gold-deep));
+  padding:12px 30px;
+  border-radius:3px;
+  text-decoration:none;
+  box-shadow:0 0 0 1px #f3dc98 inset,0 6px 18px rgba(0,0,0,.4);
+}
+.cover .open:hover{filter:brightness(1.08)}
+.cover .ver{margin-top:22px;font-size:13px;color:#a9a28c}
+
+/* ---------- 本の構成 ---------- */
+.book{
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  gap:36px;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px 80px;
+}
+/* 目次（クエストログ） */
+.log{
+  position:sticky;top:20px;align-self:start;
+  max-height:calc(100vh - 40px);overflow:auto;
+  background:rgba(18,23,49,.86);
+  border:1px solid rgba(214,179,92,.35);
+  border-radius:var(--radius-page);
+  padding:18px 16px;
+}
+.log h2{font-family:var(--font-head);font-size:18px;color:var(--gold);margin:0 0 10px;text-align:center}
+.log ol{list-style:none;margin:0;padding:0}
+.log li a{
+  display:flex;gap:10px;align-items:baseline;
+  padding:7px 8px;border-radius:3px;
+  color:#d9d2bd;text-decoration:none;font-size:14.5px;line-height:1.5;
+}
+.log li a .no{font-family:var(--font-head);color:var(--gold-deep);min-width:3.2em;font-size:13px}
+.log li a:hover{background:rgba(214,179,92,.1);color:var(--star)}
+.log li a.on{background:rgba(214,179,92,.16);color:var(--star)}
+.log li a.on .no{color:var(--gold)}
+.logtoggle{display:none}
+
+/* 章（羊皮紙のページ） */
+.chapter{
+  background:linear-gradient(180deg,var(--vellum),#e8d8b2);
+  color:var(--ink);
+  border-radius:var(--radius-page);
+  padding:44px clamp(20px,5vw,56px) 40px;
+  margin:0 0 40px;
+  position:relative;
+  box-shadow:0 0 0 1px var(--vellum-edge) inset,0 0 0 6px rgba(43,34,22,.06) inset,0 18px 40px rgba(0,0,0,.45);
+}
+.chapter::before,.chapter::after{ /* 角の金具 */
+  content:"";position:absolute;width:26px;height:26px;
+  border:2px solid var(--gold-deep);
+}
+.chapter::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.chapter::after{bottom:10px;right:10px;border-left:0;border-top:0}
+.ch-no{font-family:var(--font-head);color:var(--gold-deep);font-size:15px;margin:0 0 2px;letter-spacing:.1em}
+.chapter > h2{
+  font-family:var(--font-head);font-weight:800;
+  font-size:clamp(26px,4vw,36px);line-height:1.3;
+  margin:0 0 6px;color:var(--ink);
+}
+.ch-lead{color:var(--ink-soft);margin:0 0 26px;max-width:40em}
+.ornament{height:14px;margin:0 0 26px;background:
+  linear-gradient(90deg,transparent,var(--gold-deep) 20%,var(--gold-deep) 80%,transparent) center/100% 1px no-repeat;
+  position:relative}
+.ornament::after{content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-size:12px;color:var(--gold-deep);background:#ecdcb8;padding:0 8px}
+
+.entry{margin:0 0 34px}
+.entry:last-child{margin-bottom:0}
+.entry h3{
+  font-family:var(--font-head);font-weight:800;
+  font-size:22px;margin:0 0 8px;color:var(--ink);
+  display:flex;gap:10px;align-items:center;
+}
+.entry h3 .ic{font-size:22px}
+.entry p{margin:0 0 12px;max-width:42em}
+.entry ul{margin:0 0 12px;padding-left:1.3em;max-width:42em}
+.entry li{margin:0 0 4px}
+.entry h4{font-family:var(--font-head);font-size:17px;margin:18px 0 6px;color:var(--ink)}
+
+/* 表 */
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px;background:rgba(255,250,236,.55)}
+.tbl th,.tbl td{border:1px solid #cdb889;padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#3a3020;color:var(--vellum);font-family:var(--font-head);font-weight:600}
+.tbl td:first-child{white-space:nowrap}
+.scroll-x{overflow-x:auto}
+
+/* 豆知識・注意 */
+.note{
+  border-left:4px solid var(--arcane);
+  background:rgba(47,143,134,.1);
+  padding:10px 14px;margin:12px 0;border-radius:0 4px 4px 0;
+  max-width:44em;
+}
+.note.warn{border-color:var(--crimson);background:rgba(156,47,58,.08)}
+.note b{font-family:var(--font-head)}
+
+/* コマンド */
+code,kbd{
+  font-family:"Zen Kaku Gothic New",ui-monospace,monospace;
+  background:#3a3020;color:#f3e6c3;
+  padding:1px 7px;border-radius:3px;font-size:.92em;white-space:nowrap;
+}
+
+/* 宝箱のランク */
+.tier{display:inline-block;padding:0 8px;border-radius:3px;font-weight:700;font-size:14px;color:#fff}
+.t-common{background:#8a5a2b}.t-exq{background:#2f78b8}.t-pre{background:#7b3fa6}.t-lux{background:#b8901f}
+
+/* 画像の枠 */
+.shot{margin:14px 0 18px;max-width:640px}
+.shot img{border-radius:4px;border:3px solid #3a3020;box-shadow:0 6px 16px rgba(43,34,22,.25)}
+.shot figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+.shot.missing img{display:none}
+.shot.missing::before{
+  content:"🖼 " attr(data-file);
+  display:grid;place-items:center;
+  aspect-ratio:16/9;
+  border:2px dashed #b49a65;border-radius:4px;
+  color:#8a7550;font-size:14px;background:rgba(255,250,236,.4);
+  text-align:center;padding:10px;
+}
+
+/* 冒険の道しるべ（本当に順番があるので番号を使う） */
+.path{counter-reset:step;list-style:none;padding:0;margin:0;max-width:44em}
+.path li{
+  counter-increment:step;
+  position:relative;padding:4px 0 18px 56px;
+}
+.path li::before{
+  content:counter(step);
+  position:absolute;left:0;top:0;
+  width:40px;height:40px;display:grid;place-items:center;
+  font-family:var(--font-latin);font-size:18px;color:var(--vellum);
+  background:#3a3020;border:2px solid var(--gold-deep);transform:rotate(45deg);
+}
+.path li::after{content:"";position:absolute;left:19px;top:44px;bottom:0;width:2px;background:var(--gold-deep);opacity:.5}
+.path li:last-child::after{display:none}
+.path li b{font-family:var(--font-head);font-size:17px}
+
+/* 終わり */
+.colophon{text-align:center;color:#a9a28c;font-size:14px;padding:10px 20px 40px}
+.colophon .world{font-family:var(--font-title);color:var(--gold);font-size:20px;margin-bottom:4px}
+.totop{
+  position:fixed;right:18px;bottom:18px;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(18,23,49,.9);border:1px solid var(--gold);color:var(--gold);
+  display:grid;place-items:center;text-decoration:none;font-size:20px;
+}
+
+
+/* ---------- ページのタブ ---------- */
+.tabs{
+  position:sticky;top:0;z-index:20;
+  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
+  padding:10px 12px 0;
+  background:rgba(18,23,49,.94);
+  border-bottom:1px solid rgba(214,179,92,.4);
+}
+.tabs a{
+  padding:8px 18px;
+  font-family:var(--font-head);font-weight:600;font-size:15px;
+  color:#d9d2bd;text-decoration:none;
+  border:1px solid rgba(214,179,92,.35);border-bottom:0;
+  border-radius:6px 6px 0 0;
+  background:rgba(27,33,66,.7);
+}
+.tabs a:hover{color:var(--star);background:rgba(214,179,92,.12)}
+.tabs a[aria-current="page"]{background:var(--vellum);color:var(--ink);border-color:var(--gold)}
+.tabs .new{font-family:var(--font-latin);font-size:11px;color:#c9a2ff;margin-left:6px;letter-spacing:.08em}
+.log{top:64px;max-height:calc(100vh - 84px)}
+
+/* ---------- スマホ ---------- */
+@media (max-width:900px){
+  .tabs{position:relative}
+  .tabs a{padding:7px 12px;font-size:14px}
+  .book{grid-template-columns:1fr;gap:0;padding:0 12px 60px}
+  .log{position:sticky;top:0;z-index:5;max-height:none;border-radius:0 0 6px 6px;padding:10px 12px;margin:0 -12px 20px;border-left:0;border-right:0;border-top:0}
+  .log h2{display:none}
+  .logtoggle{
+    display:flex;width:100%;justify-content:space-between;align-items:center;
+    background:none;border:0;color:var(--gold);font-family:var(--font-head);font-size:16px;padding:4px 2px;cursor:pointer;
+  }
+  .log ol{display:none;margin-top:6px;max-height:60vh;overflow:auto}
+  .log.open ol{display:block}
+  .chapter{padding:36px 18px 30px}
+  .tbl{font-size:14px}
+  .tbl td:first-child{white-space:normal}
+}
+
+
+/* ---------- 蒸気と商いページだけの色 ---------- */
+body.stm{
+  --night:#201812;
+  --night-deep:#120d09;
+  --brass:#c8913f;     /* 真鍮 */
+  --brass-soft:rgba(200,145,63,.14);
+}
+body.stm .cover::before{border-color:rgba(200,145,63,.4);box-shadow:inset 0 0 0 18px rgba(200,145,63,.05),inset 0 0 0 19px rgba(200,145,63,.28),inset 0 0 0 64px rgba(200,145,63,.04),inset 0 0 0 65px rgba(200,145,63,.2)}
+body.stm .cover h1{text-shadow:0 0 28px rgba(200,145,63,.55)}
+body.stm .crest{border-color:var(--brass);background:rgba(32,24,18,.8)}
+body.stm .tabs{background:rgba(18,13,9,.94)}
+body.stm .tabs a{background:rgba(40,30,22,.7)}
+body.stm .tabs a[aria-current="page"]{background:var(--vellum)}
+body.stm .crest span{color:#f3d39b}
+.note.brass{border-color:var(--brass);background:var(--brass-soft)}
+</style>
+</head>
+<body class="stm">
+
+<!-- ========== ページのタブ ========== -->
+<nav class="tabs" aria-label="ページ">
+  <a href="index.html">📖 冒険者の手引き書</a>
+  <a href="shokkai.html">🌑 蝕界 アップデート</a>
+  <a href="steam.html" aria-current="page">⚙ 蒸気と商い<span class="new">NEW</span></a>
+  <a href="debtwork.html">⛏ 借金返済所<span class="new">GAME</span></a>
+</nav>
+
+<!-- ========== 表紙 ========== -->
+<header class="cover" id="top">
+  <div class="cover-inner">
+    <div class="crest" aria-hidden="true"><span>蒸</span></div>
+    <p class="kicker">New Update</p>
+    <h1>蒸気と商い</h1>
+    <p class="world">STEAM &amp; TRADE</p>
+    <p class="lead">ボイラーに火を入れ、ベルトで運び、汽車で届け、店に並べる。<br>拠点の暮らしが、ひとつの町になる。</p>
+    <a class="open" href="#about">アップデートを読む</a>
+    <p class="ver">UPDATE「蒸気工房・蒸気機関車・物件・お店」</p>
+  </div>
+</header>
+
+<div class="book">
+
+<!-- ========== 目次 ========== -->
+<nav class="log" id="log" aria-label="目次">
+  <button class="logtoggle" id="logtoggle" aria-expanded="false" aria-controls="loglist">📜 目次 <span aria-hidden="true">▾</span></button>
+  <h2>目次</h2>
+  <ol id="loglist">
+    <li><a href="#about"><span class="no">序章</span>このアップデートで増えたもの</a></li>
+    <li><a href="#boiler"><span class="no">第一章</span>蒸気工房のきほん</a></li>
+    <li><a href="#belt"><span class="no">第二章</span>運ぶ・分ける</a></li>
+    <li><a href="#machine"><span class="no">第三章</span>加工機と自動化</a></li>
+    <li><a href="#train"><span class="no">第四章</span>蒸気機関車</a></li>
+    <li><a href="#freight"><span class="no">第五章</span>貨物汽車と定期便</a></li>
+    <li><a href="#realty"><span class="no">第六章</span>物件（家を建てて売る）</a></li>
+    <li><a href="#buy"><span class="no">第七章</span>物件を買う・手放す</a></li>
+    <li><a href="#commercial"><span class="no">第八章</span>商業物件</a></li>
+    <li><a href="#shop"><span class="no">第九章</span>お店の経営</a></li>
+    <li><a href="#shoplogi"><span class="no">第十章</span>お店の倉庫と品出し</a></li>
+    <li><a href="#flow"><span class="no">巻末</span>工場からお店まで・早見表</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ========== 序章 ========== -->
+<section class="chapter" id="about">
+  <p class="ch-no">序章</p>
+  <h2>このアップデートで増えたもの</h2>
+  <p class="ch-lead">作る・運ぶ・売る。拠点の外まで広がる、大きな仕組みです。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🧭</span>4つの新しい仕組み</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>仕組み</th><th>できること</th><th>章</th></tr>
+      <tr><td>⚙ 蒸気工房</td><td>ボイラーの蒸気で、ベルト・加工機・掘削機などを動かして、拠点の仕事を自動にする</td><td>第一〜三章</td></tr>
+      <tr><td>🚂 蒸気機関車</td><td>専用の線路を敷いて、駅から駅へ人と荷物を運ぶ</td><td>第四〜五章</td></tr>
+      <tr><td>🏘 物件</td><td>家を建てて、ほかのプレイヤーに売る。買う人は一括かローンで買える</td><td>第六〜七章</td></tr>
+      <tr><td>🏪 お店</td><td>商業物件を借りてお店を開き、NPCのお客さんやプレイヤーに品物を売る</td><td>第八〜十章</td></tr>
+    </table></div>
+    <p>それぞれ単独でも遊べますが、つなげると一番おもしろくなります。たとえば「工場で作った物を汽車でお店に送り、店の棚に自動で並べる」といった流れが作れます（巻末の図を見てください）。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🛒</span>道具はどこで手に入る？</h3>
+    <p>新しい機械やアイテムは、ほとんどが<b>拠点ショップ</b>で買えます（拠点の設定 → ショップ）。蒸気の機械は「⚙ 蒸気」、物件とお店の道具はそれぞれの売り場に並びます。</p>
+    <p>線路・駅ブロック・分岐レール・貨物汽車は、ショップでは売っていません。蒸気工房の<b>🏭 組み立て機</b>で作ります（第三章）。</p>
+    <div class="note">仕組みによっては、サーバーで順番に公開していきます。拠点ショップに並んでいないものは、公開までもう少しお待ちください。</div>
+  </article>
+</section>
+
+<!-- ========== 第一章 ========== -->
+<section class="chapter" id="boiler">
+  <p class="ch-no">第一章</p>
+  <h2>蒸気工房のきほん</h2>
+  <p class="ch-lead">すべての機械は、ボイラーの蒸気で動く。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🔥</span>ボイラー</h3>
+    <p>蒸気工房のはじまりです。ボイラーを拠点に置き、<b>となりか下に水</b>がある状態で燃料を入れると、蒸気が出て煙突から煙がもくもく上がります。</p>
+    <ul>
+      <li>右クリックで燃料の画面。原木・石炭・<b>霊炭</b>などを入れる</li>
+      <li>蒸気が届く範囲を <b>10 ／ 30 ／ 60 ／ 100マス</b> から選べる。広いほど燃料が早く減る</li>
+      <li>1つの拠点に3台まで。台数を増やすと拠点の蒸気が増える</li>
+      <li>蒸気が足りないときは、機械が<b>遅くなる</b>だけで止まりはしない</li>
+    </ul>
+    <figure class="shot" data-file="steam/boiler.png"><img src="steam/boiler.png" alt="煙を上げるボイラー" loading="lazy"><figcaption>燃えているボイラー</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔥</span>霊炭（れいたん）</h3>
+    <p>拠点のかまどから木炭を取り出すと、ときどき<b>霊炭</b>が手に入ります（伐採のレベルが高いほど出やすい）。ボイラーの燃料にすると、長く燃えて蒸気もたくさん出ます。汽車の燃料にもなります。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">📊</span>圧力計</h3>
+    <p>置くと頭の上に、蒸気・速さ・燃料の残り・ベルトのつまりが表示されます。前のメーターの針は「使う量 ÷ 作る量」。針が右に振り切れていたら、ボイラーを増やしましょう。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🧩</span>置き方と動く条件</h3>
+    <ul>
+      <li>蒸気の機械はすべて<b>家具と同じ</b>あつかい。置く・棒で回す・シフト＋右クリックで回収</li>
+      <li>家具の数には入らない（機械ごとの台数の上限はある）</li>
+      <li>機械が動くのは、<b>拠点のメンバーが拠点の核から64マス以内にいるとき</b>だけ</li>
+    </ul>
+    <div class="note">ベルトや口などの向きは、<b>置いた人の向いている方</b>になります。向きをまちがえたら、棒で回してください。</div>
+  </article>
+</section>
+
+<!-- ========== 第二章 ========== -->
+<section class="chapter" id="belt">
+  <p class="ch-no">第二章</p>
+  <h2>運ぶ・分ける</h2>
+  <p class="ch-lead">施設から取り出し、ベルトで運び、倉庫へしまう。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🔗</span>基本の3つ</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>機械</th><th>はたらき</th></tr>
+      <tr><td>📤 取り出し口</td><td>農地・牧場・倉庫などの中身を、正面のベルトへ出す（1回16個まで）</td></tr>
+      <tr><td>➡ ベルト</td><td>荷物を1秒に1マス運ぶ。1マスに荷物1つ</td></tr>
+      <tr><td>📥 入れ口</td><td>ベルトの荷物を倉庫・大容量コンテナなどへ入れる。いっぱいなら止まって待つ（消えない）</td></tr>
+    </table></div>
+    <figure class="shot" data-file="steam/belt.png"><img src="steam/belt.png" alt="取り出し口からベルトで倉庫へ運ぶ様子" loading="lazy"><figcaption>取り出し口 → ベルト → 入れ口</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔌</span>口がつながる先</h3>
+    <ul>
+      <li>施設から<b>8マス以内</b>なら、離れていてもつながる（置いたとき一番近い施設に自動でつながる）</li>
+      <li>右クリックの画面で、つなぐ施設を選び直せる。「✨ つながりを見る」で光の線が出る</li>
+      <li>となり（上下・横）にチェスト・トラップチェスト・樽があれば、そちらが先</li>
+      <li>📤 取り出し口：倉庫・大容量コンテナからは「出す物」を選んだ物だけ出す（9種類まで）</li>
+      <li>📥 入れ口：農地には種・骨粉・肥料、牧場にはエサを自動で入れられる</li>
+      <li>拠点の駅の<b>受け取り箱</b>（取り出し口）・<b>出荷箱</b>（入れ口）にもつながる（第五章）</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔀</span>仕分け器</h3>
+    <p>ベルトの途中に置くと、選んだ物（9種類まで）を別の方向へ分けます。物ごとに「右」「左」「まっすぐと右」「3方向」などを選べます。分ける先が片方つまっていたら、もう片方へ出します。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">⬆</span>昇降機</h3>
+    <p><b>入口</b>と<b>出口</b>のセットで使います。入口の真上か真下、<b>8マス以内</b>の出口へ荷物を運びます。地下の工場から地上の倉庫へ、といった使い方ができます。</p>
+  </article>
+</section>
+
+<!-- ========== 第三章 ========== -->
+<section class="chapter" id="machine">
+  <p class="ch-no">第三章</p>
+  <h2>加工機と自動化</h2>
+  <p class="ch-lead">うしろから入れて、前から出す。機械を並べれば工場になる。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🏭</span>加工機のしくみ</h3>
+    <p>加工機はベルトと同じく向きがあります。<b>うしろ</b>から来た物を受け取り、4秒に1回加工して<b>正面</b>のベルト（か入れ口）へ出します。加工できない物は、そのまま通します。右クリックでレシピと中の様子が見られます。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>機械</th><th>おもなレシピ</th></tr>
+      <tr><td>⚙ 製粉機</td><td>小麦×4 → 小麦粉×2 ／ ジャガイモ → でんぷん ／ 黄金の小麦 → 金の粉</td></tr>
+      <tr><td>🍎 圧搾機</td><td>ビーツ → シロップ ／ ニンジン → ジュース ／ 樹液 → メープル</td></tr>
+      <tr><td>🔥 燻製器</td><td>肉 → 燻製肉 ／ 魚 → 干し魚</td></tr>
+      <tr><td>🧶 紡績機</td><td>羊毛 → 糸 ／ 上質な羊毛 → 絹 ／ 革 → なめし革</td></tr>
+      <tr><td>🔨 蒸気ハンマー</td><td>原石 → 鉱石の粉×2 ／ 丸石 → 砂利 → 砂</td></tr>
+      <tr><td>🔥 蒸気精錬炉</td><td>原石・鉱石の粉 → インゴット ／ 砂 → ガラス など</td></tr>
+    </table></div>
+    <p>加工品は料理・家具・納品の材料になります（バニラのクラフトや食べることには使えません）。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">⛏</span>蒸気掘削機</h3>
+    <p>地面は掘りません。選んだ<b>鉱脈</b>から、20秒に1回、正面へ物を出します。掘るたびに<b>ドリルの刃</b>がすり減るので、うしろのベルトから予備の刃を送りましょう。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>鉱脈</th><th>出る物</th><th>必要な刃</th></tr>
+      <tr><td>🪨 石材</td><td>丸石・砂利・砂・粘土</td><td>鉄の刃</td></tr>
+      <tr><td>⚫ 浅い鉱脈</td><td>石炭・鉄の原石・銅の原石</td><td>鉄の刃</td></tr>
+      <tr><td>✨ 深い鉱脈</td><td>金の原石・レッドストーン・ラピスラズリ</td><td>硬い刃</td></tr>
+      <tr><td>💎 最深部</td><td>深層岩・鉄・金・まれにダイヤ・エメラルド</td><td>ダイヤの刃</td></tr>
+    </table></div>
+    <figure class="shot" data-file="steam/drill.png"><img src="steam/drill.png" alt="やぐらの中でドリルが回る蒸気掘削機" loading="lazy"><figcaption>蒸気掘削機</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🌲</span>自動伐採機・🎣 自動釣り機</h3>
+    <ul>
+      <li><b>自動伐採機</b>：60秒に1本切って原木4〜6本（8種類から選ぶ）。ときどき苗木・リンゴ。まれに<b>樹液・琥珀</b>。のこぎりの刃が必要</li>
+      <li><b>自動釣り機</b>：まわりに水源が3つ以上必要。45秒に1回。小麦の種・腐った肉をエサに送ると2倍の速さ。まれに<b>虹色の鱗</b></li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔧</span>組み立て機</h3>
+    <p>選んだ<b>設計図</b>の物を作ります。材料は、うしろのベルト＋8マス以内の倉庫・大容量コンテナから使います。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>分類</th><th>作れる物</th></tr>
+      <tr><td>🔧 部品</td><td>歯車・ボルト・鉄板・銅パイプ・潤滑油・金の歯車・虹のレンズ・ボイラーの部品</td></tr>
+      <tr><td>🚂 鉄道</td><td>蒸気線路×16・駅ブロック・分岐レール・貨物汽車</td></tr>
+      <tr><td>⚙ 蒸気の機械</td><td>ベルト×8・取り出し口・入れ口・ドリルの刃（鉄・硬い・ダイヤ）・のこぎりの刃</td></tr>
+      <tr><td>🧪 生活の消耗品</td><td>魔物の骨・硬い甲殻・魔石・灯火のポーション・影討ちの霊薬</td></tr>
+    </table></div>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🍳</span>自動調理</h3>
+    <p>厨房の画面の「⚙ 自動調理」で料理を選ぶと、倉庫・大容量コンテナの材料で、その料理を1つずつくり返し作ります（厨房がボイラーの範囲にあり、蒸気があるとき）。エメラルドを使う料理は選べません。</p>
+    <ul>
+      <li>できた料理は、厨房のとなりの取り出し口 → ベルトへ。なければ倉庫か大容量コンテナへ</li>
+      <li>「📦 入れる先を選ぶ」で、8マス以内の倉庫・大容量コンテナを指定できる（入口・出口と同じ要領）</li>
+      <li>入れる先がいっぱいのときは、厨房で待つ（消えない）</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ========== 第四章 ========== -->
+<section class="chapter" id="train">
+  <p class="ch-no">第四章</p>
+  <h2>蒸気機関車</h2>
+  <p class="ch-lead">線路を敷けば、遠くの拠点もとなり町になる。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🛤</span>蒸気線路</h3>
+    <p>汽車は専用の<b>蒸気線路</b>の上だけを走ります（ふつうのレールに入ると止まる）。置くと幅の広い枕木がつきます。拠点の外にも置けて、こわすと手元に戻ります。</p>
+    <p>線路が途中で切れていると、汽車は手前で止まります。つなぎ直せば、また自動で走り出します。</p>
+    <figure class="shot" data-file="steam/train.png"><img src="steam/train.png" alt="蒸気線路を走る機関車" loading="lazy"><figcaption>蒸気機関車</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🚉</span>駅ブロック</h3>
+    <ul>
+      <li>線路のとなり（横か下）に置くと、そこが駅になる。<b>1つの拠点に1つ</b>。名前は拠点の名前</li>
+      <li>駅を右クリック → <b>🔔 機関車を呼ぶ</b>。呼ばれた駅にだけ止まり、ほかは通過する</li>
+      <li>呼び出しがいくつもあるときは、汽車が着く順の順番待ち（「○番目」と出る）</li>
+      <li>駅の上の<b>案内板</b>に、汽車の位置・到着まであと何秒・呼び出しの順番が出る</li>
+      <li>呼ばれないまま1周すると、車庫の駅で休む。呼ばれたらすぐ発車する</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🚃</span>乗る・降りる</h3>
+    <ol class="path">
+      <li><b>汽車を呼ぶ</b><br>駅を右クリックして「🔔 呼ぶ」。</li>
+      <li><b>客車に乗る</b><br>止まっている客車を右クリック。1両に6人まで座れる。</li>
+      <li><b>降りる駅を選ぶ</b><br>乗ると画面が出る。閉じてしまったら <code>/eki</code> でもう一度。</li>
+      <li><b>到着</b><br>選んだ駅で止まる。シフトで客車の横に降りる。</li>
+    </ol>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔀</span>分岐レール</h3>
+    <p>線路を枝分かれさせたい所に置くだけです。まわりの3方向・4方向の線路につながり、どの向きから来ても、ほかの向きへ進めます。汽車は行き先の駅への道を<b>自動で選びます</b>。行き止まりの駅では折り返して戻ります。</p>
+  </article>
+</section>
+
+<!-- ========== 第五章 ========== -->
+<section class="chapter" id="freight">
+  <p class="ch-no">第五章</p>
+  <h2>貨物汽車と定期便</h2>
+  <p class="ch-lead">荷物だけを運ぶ、拠点専用の汽車。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🚂</span>貨物汽車</h3>
+    <p>拠点の駅に1台置けます。駅の画面で行き先を選び、<b>18マス分</b>の荷物を送ります。荷物は行き先の駅の<b>📦 受け取り箱</b>に入り、汽車は自動で戻ってきます。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>項目</th><th>くわしく</th></tr>
+      <tr><td>⛽ 燃料</td><td>駅の燃料を使う。石炭＝1・石炭ブロック＝9・霊炭＝3</td></tr>
+      <tr><td>燃料の量</td><td>行き帰りの距離64ブロックごとに1 ＋ 荷物の量に応じて少し</td></tr>
+      <tr><td>同時に走れる数</td><td>サーバー全体で5台まで（ほかは発車待ち）</td></tr>
+      <tr><td>線路が切れたら</td><td>しばらく直らなければ、荷物を送った駅の受け取り箱に戻す</td></tr>
+    </table></div>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">📦</span>受け取り箱</h3>
+    <p>届いた荷物は、駅の画面から受け取ります（自分で入れることはできません）。蒸気工房の<b>📤 取り出し口</b>をつなげば、ベルトで自動で倉庫へ運べます。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🕐</span>出荷箱と定期便</h3>
+    <p>駅の画面の「🕐 定期便」から設定します。<b>出荷箱</b>（18スタック）にたまった物を、決めた駅へ自動で送ります。</p>
+    <ul>
+      <li>出荷箱には、蒸気工房の<b>📥 入れ口</b>から入れる（工場のベルトの終点をここにする）</li>
+      <li>送るタイミング：<b>15分 ／ 30分 ／ 60分ごと</b>、または<b>いっぱいになったときだけ</b></li>
+      <li>燃料は駅の燃料から。足りないときは10分後にもう一度試す</li>
+      <li>送り先には、お店の駅（第十章）も選べる</li>
+    </ul>
+    <figure class="shot" data-file="steam/schedule.png"><img src="steam/schedule.png" alt="定期便の設定画面" loading="lazy"><figcaption>定期便の設定</figcaption></figure>
+  </article>
+</section>
+
+<!-- ========== 第六章 ========== -->
+<section class="chapter" id="realty">
+  <p class="ch-no">第六章</p>
+  <h2>物件（家を建てて売る）</h2>
+  <p class="ch-lead">建てた家が、だれかの新しい拠点になる。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🏗</span>物件を作る</h3>
+    <p>拠点を持っている人は、拠点ショップで<b>🏗 物件の土台</b>（300）を買って、べつの場所に置けます。置いた場所が<b>3×3チャンクの物件</b>になり、売り主だけが建築できます。</p>
+    <ul>
+      <li>1人<b>3件まで</b>（建築中・売り出し中をあわせて）</li>
+      <li>ほかの拠点・物件の近く、保護された土地と重なる場所には置けない</li>
+      <li>土台のメニューから<b>仮の施設</b>（農地・牧場・倉庫・拠点作業台・メールボックス）をもらって置く</li>
+      <li>土台をやめると、土台は手元に戻る</li>
+    </ul>
+    <figure class="shot" data-file="steam/realty_core.png"><img src="steam/realty_core.png" alt="物件の土台と仮の施設" loading="lazy"><figcaption>物件の土台</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🪧</span>売りに出す</h3>
+    <p>家ができたら、物件の中に<b>🪧 土地の看板</b>（50）を置いて右クリック。値段・名前・説明を決めて売りに出します。</p>
+    <h4>売りに出す条件</h4>
+    <ul>
+      <li>看板と、仮の施設5つがそろっている</li>
+      <li>チェストなどの中身・家具の収納が空になっている</li>
+    </ul>
+    <p>値段は <b>100〜9,999,999</b> エメラルド。物件の中に置いた家具は、そのまま<b>家具つき</b>で売れます。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">💰</span>手数料</h3>
+    <p>売れたとき、受け取る代金から手数料が引かれます。スポーンに近いほど高く、遠いほど安くなります。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>スポーンからの距離</th><th>手数料</th></tr>
+      <tr><td>300マス以内</td><td>30%</td></tr>
+      <tr><td>300〜3000マス</td><td>遠いほどだんだん下がる</td></tr>
+      <tr><td>3000マス以上</td><td>5%</td></tr>
+    </table></div>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">⭐</span>建築家の評価</h3>
+    <p>買った人は、買って1日たつと物件を<b>★1〜5</b>で評価できます（1回だけ）。<b>3件以上で平均★4以上</b>の売り主には、称号「<b>🏗 建築家</b>」がつきます。</p>
+  </article>
+</section>
+
+<!-- ========== 第七章 ========== -->
+<section class="chapter" id="buy">
+  <p class="ch-no">第七章</p>
+  <h2>物件を買う・手放す</h2>
+  <p class="ch-lead">見て、決めて、住む。合わなければ手放せばいい。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🏢</span>不動産屋と内見</h3>
+    <p>街の<b>🏢 不動産屋</b>に話しかけると、売りに出ている物件の一覧が見られます。気になる物件は<b>👀 内見</b>できます。</p>
+    <ul>
+      <li>内見は5分間。物件の範囲から出るか、時間になると不動産屋の前に戻る</li>
+      <li>買える人：<b>拠点を持っていない・どこの拠点にも入っていない人</b></li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">💎</span>一括 か 🏦 ローン</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>払い方</th><th>くわしく</th></tr>
+      <tr><td>💎 一括</td><td>代金をまとめて払う</td></tr>
+      <tr><td>🏦 ローン</td><td>頭金20%。残りに利息10%をつけて、<b>1日1回・7回</b>に分けて自動で引かれる</td></tr>
+    </table></div>
+    <div class="note warn">ローンが<b>3回払えない</b>と、物件は取り上げになります。ローンが残っているあいだは、拠点の解散・引っ越しはできません。</div>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🔰</span>初心者支援</h3>
+    <p>遊んだ時間が<b>10時間未満</b>の人が、<b>初めて</b>住宅を買うときは、運営が代金の<b>20%（最大1000）</b>を出します。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🏠</span>買うとどうなる？</h3>
+    <p>物件がそのまま<b>あなたの拠点</b>になります（拠点Lv1・広さ3×3チャンク）。仮の施設は本物の施設に、家具はあなたの拠点の家具になります。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🏚</span>手放す</h3>
+    <p>物件から生まれた拠点を手放すと、<b>運営の物件</b>として、前の値段の<b>2/3</b>で売りに出されます。それが売れたら、代金の<b>半分</b>があなたに入ります（ローン中・取り上げの場合はなし）。</p>
+  </article>
+</section>
+
+<!-- ========== 第八章 ========== -->
+<section class="chapter" id="commercial">
+  <p class="ch-no">第八章</p>
+  <h2>商業物件</h2>
+  <p class="ch-lead">住むための家ではなく、商いのための土地。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🏪</span>商業物件とは</h3>
+    <p>建築中の物件のメニューで「🔄 商業物件にする」と、お店用の物件になります。広さは土台の<b>1チャンク</b>だけ。仮の施設はいりません。</p>
+    <p>まわりの3×3チャンクが空いていない場所でも、土台の1チャンクがほかと重ならなければ、<b>商業物件専用</b>として置けます。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🧑‍🤝‍🧑</span>だれが買える？</h3>
+    <ul>
+      <li>買えるのは<b>拠点に入っている人</b>（住宅とは逆）</li>
+      <li>1人1つまで。1つの拠点で、メンバーの人数まで</li>
+      <li>買っても拠点にはならず、物件のまま。持ち主と、持ち主の拠点のメンバーが建築できる</li>
+      <li>一括・ローン・内見・評価は住宅と同じ</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🧾</span>家賃</h3>
+    <p>商業物件は、<b>1日1回</b>家賃がかかります。値段ではなく<b>場所</b>で決まります。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>スポーンからの距離</th><th>家賃（1日）</th></tr>
+      <tr><td>300マス以内</td><td>300</td></tr>
+      <tr><td>300〜3000マス</td><td>遠いほどだんだん下がる</td></tr>
+      <tr><td>3000マス以上</td><td>50</td></tr>
+    </table></div>
+    <div class="note warn">家賃を<b>3回払えない</b>と取り上げになります。手放すときは、チェストと店の倉庫を空にしてください。</div>
+  </article>
+</section>
+
+<!-- ========== 第九章 ========== -->
+<section class="chapter" id="shop">
+  <p class="ch-no">第九章</p>
+  <h2>お店の経営</h2>
+  <p class="ch-lead">棚を並べ、値札をつけて、店を開けよう。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">🧾</span>お店の道具</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>道具</th><th>値段</th><th>くわしく</th></tr>
+      <tr><td>🧾 レジ</td><td>500</td><td>1店に1つ。開店・閉店、入口、金庫、帳簿などの画面</td></tr>
+      <tr><td>🛒 陳列台</td><td>200</td><td>1台に1種類・256個まで。最初は8台（お店Lvで増える）</td></tr>
+      <tr><td>📦 店の倉庫</td><td>800</td><td>1店に1つ。品出し用のストック（第十章）</td></tr>
+    </table></div>
+    <p>商業物件の中に、持ち主・拠点のメンバーが置きます。<b>建築中の商業物件</b>にもレジと陳列台を置けて、物件といっしょに買った人のものになります。</p>
+    <figure class="shot" data-file="steam/shop.png"><img src="steam/shop.png" alt="陳列台が並んだお店" loading="lazy"><figcaption>陳列台の上に品物が浮かんで見える</figcaption></figure>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🛍</span>開店までの流れ</h3>
+    <ol class="path">
+      <li><b>レジと陳列台を置く</b><br>商業物件の中に置く。</li>
+      <li><b>品物を並べて値段をつける</b><br>陳列台を右クリック。値段は1個ずつ。</li>
+      <li><b>入口を決める</b><br>レジの画面で「🚪 入口をここにする」。お客さんはここから入ってくる。</li>
+      <li><b>開店</b><br>レジの画面で開店。ほかのプレイヤーも、陳列台から数を選んで買える。</li>
+    </ol>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🧑</span>NPCのお客さん</h3>
+    <p>開店中で、持ち主か拠点のメンバーがオンラインのとき、村人のお客さんが入口から歩いて来て、棚の品物をレジで買っていきます。</p>
+    <ul>
+      <li>基本は2分に1人（同時に3人まで）</li>
+      <li>スポーンに近いほど多く来る（最大2倍）。予算も多い</li>
+      <li>店の中に家具を置いて飾ると、お客さんが増える（家具40個で最大+50%）</li>
+      <li>お客さんが買うのは<b>相場のある物</b>だけ：作物・肉・魚・羊毛・料理・蒸気の加工品など</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">📈</span>値段と相場</h3>
+    <ul>
+      <li>相場の<b>0.8倍以下</b>ならよく売れる。<b>2倍</b>だと売れない</li>
+      <li>料理の相場は、材料の相場から自動で決まる</li>
+      <li>その日サーバー全体でたくさん売れた物は、相場が下がる（最大半分・次の日に戻る）</li>
+    </ul>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">💰</span>売上と金庫</h3>
+    <p>売上は<b>お店の金庫</b>に入ります（10%は税）。持ち主が銀行へ引き出せます。帳簿で今日・昨日・合計・最近売れた物が見られます。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🌟</span>お店を育てる</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>要素</th><th>くわしく</th></tr>
+      <tr><td>🏪 お店Lv</td><td>売上の合計 5万 ／ 20万 ／ 50万 ／ 100万 でLvアップ。陳列台+2台・お客さん+5%（1Lvごと）</td></tr>
+      <tr><td>⭐ 評判</td><td>★1〜5。買えた・品ぞろえ・安さで上がり、何も買えないと下がる。お客さんが増減する</td></tr>
+      <tr><td>🍽 グルメ客</td><td>ときどき来る。料理だけを買う。高くても買う（予算3倍）</td></tr>
+      <tr><td>🧳 まとめ買いの商人</td><td>ときどき来る。1種類を16〜64個まとめて買う（予算4倍）</td></tr>
+      <tr><td>🏬 商店街</td><td>48マス以内にほかのお店が2軒以上で+20%、4軒以上で+35%</td></tr>
+      <tr><td>🏆 名店</td><td>週間売上ランキング上位3店。次の週、お客さんの予算が<b>1.5倍</b>（<code>/shp ranking</code>）</td></tr>
+    </table></div>
+    <div class="note">お店どうしは競争相手であり、仲間でもあります。近くに集まって<b>商店街</b>を作ると、みんなのお客さんが増えます。</div>
+  </article>
+</section>
+
+<!-- ========== 第十章 ========== -->
+<section class="chapter" id="shoplogi">
+  <p class="ch-no">第十章</p>
+  <h2>お店の倉庫と品出し</h2>
+  <p class="ch-lead">棚が空になる前に、裏から補充する。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <article class="entry">
+    <h3><span class="ic">📦</span>店の倉庫と自動の品出し</h3>
+    <p>店の倉庫に品物を入れておき、陳列台ごとに<b>🎯 目標の数</b>を決めると、<b>30秒ごとに4個</b>ずつ、いちばん足りない棚へ自動で補充されます。</p>
+    <p>倉庫の上には、品物の数・種類・バイト募集・駅とのつながりが表示されます。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">🚉</span>お店の駅</h3>
+    <p>商業物件の中には、駅ブロックを1つ置けます（駅の名前は「🏪 店名」）。ここに届いた荷物は、<b>10秒ごとに店の倉庫へ</b>自動で入ります。</p>
+    <p>拠点の工場から<b>定期便</b>（第五章）でお店の駅へ送れば、作る → 届く → 並ぶ が全部自動になります。</p>
+  </article>
+
+  <article class="entry">
+    <h3><span class="ic">👷</span>品出しのバイト</h3>
+    <p>持ち主は、1回分（16個）の品出しの<b>給料</b>を決めてバイトを募集できます。給料はお店の金庫から払われます。</p>
+    <ol class="path">
+      <li><b>募集中のお店を探す</b><br><code>/shp jobs</code> で一覧が見られる。</li>
+      <li><b>倉庫からカゴを受け取る</b><br>店の倉庫を右クリック → 🧺 カゴ（16個）。</li>
+      <li><b>光っている棚に入れる</b><br>60秒以内に、光っている陳列台を右クリック。</li>
+      <li><b>給料</b><br>銀行に振り込まれる。</li>
+    </ol>
+  </article>
+</section>
+
+<!-- ========== 巻末 ========== -->
+<section class="chapter" id="flow">
+  <p class="ch-no">巻末</p>
+  <h2>工場からお店まで・早見表</h2>
+  <p class="ch-lead">すべてをつなぐと、こうなる。</p>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <h4 style="font-family:var(--font-head)">工場からお店までの流れ</h4>
+  <ol class="path">
+    <li><b>作る</b><br>農地・牧場・掘削機など → 📤 取り出し口 → ベルト → 加工機。</li>
+    <li><b>出荷する</b><br>ベルトの終点に 📥 入れ口 → 拠点の駅の 📦 出荷箱。</li>
+    <li><b>運ぶ</b><br>🕐 定期便で、貨物汽車がお店の駅へ自動で運ぶ。</li>
+    <li><b>しまう</b><br>お店の駅に届いた物は、店の倉庫へ。</li>
+    <li><b>並べる・売る</b><br>自動の品出しかバイトで棚へ → お客さんが買う → 金庫へ。</li>
+  </ol>
+  <figure class="shot" data-file="steam/flow.png"><img src="steam/flow.png" alt="工場から汽車でお店に届く流れ" loading="lazy"><figcaption>工場 → 汽車 → お店</figcaption></figure>
+
+  <h4 style="font-family:var(--font-head)">拠点ショップの値段（⚙ 蒸気）</h4>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>機械</th><th>値段</th><th>1拠点の上限</th></tr>
+    <tr><td>🔥 ボイラー</td><td>5000</td><td>3</td></tr>
+    <tr><td>➡ ベルト ×8</td><td>250</td><td>なし</td></tr>
+    <tr><td>📤 取り出し口 ／ 📥 入れ口</td><td>各600</td><td>なし</td></tr>
+    <tr><td>🔀 仕分け器</td><td>1000</td><td>なし</td></tr>
+    <tr><td>📊 圧力計</td><td>300</td><td>—</td></tr>
+    <tr><td>⬆ 昇降機 入口 ／ 出口</td><td>2000 ／ 1000</td><td>なし</td></tr>
+    <tr><td>⚙ 製粉機・🍎 圧搾機・🔥 燻製器・🧶 紡績機</td><td>各2000</td><td>あわせて8</td></tr>
+    <tr><td>⛏ 蒸気掘削機</td><td>8000</td><td>2</td></tr>
+    <tr><td>🔨 蒸気ハンマー ／ 🔥 蒸気精錬炉</td><td>各2500</td><td>各2</td></tr>
+    <tr><td>🔧 組み立て機</td><td>4000</td><td>3</td></tr>
+    <tr><td>🌲 自動伐採機 ／ 🎣 自動釣り機</td><td>各3000</td><td>各2</td></tr>
+  </table></div>
+
+  <h4 style="font-family:var(--font-head)">コマンド</h4>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>コマンド</th><th>使い道</th></tr>
+    <tr><td><code>/eki</code></td><td>汽車で降りる駅を選び直す</td></tr>
+    <tr><td><code>/rty</code></td><td>🏘 物件のメニュー（自分の物件・ローン・家賃・手放す・評価）</td></tr>
+    <tr><td><code>/shp ranking</code></td><td>🏆 週間売上ランキング</td></tr>
+    <tr><td><code>/shp jobs</code></td><td>👷 品出しバイトを募集中のお店</td></tr>
+  </table></div>
+  <div class="note">ほとんどの操作は、ブロックやNPCを<b>右クリック</b>して出る画面のボタンからできます。</div>
+</section>
+
+</main>
+</div>
+
+<footer class="colophon">
+  <p class="world">PONSWORLD</p>
+  <p>ちょこっと不思議な冒険サーバー<br>困ったときは、Discord で運営まで気軽にどうぞ。</p>
+</footer>
+
+<a class="totop" href="#top" aria-label="いちばん上へ">▲</a>
+
+<script>
+// 画像がまだない枠は、差し替え用の枠として表示する
+document.querySelectorAll('.shot img').forEach(function(img){
+  function miss(){ img.closest('.shot').classList.add('missing'); }
+  if(img.complete && img.naturalWidth===0){ miss(); }
+  img.addEventListener('error', miss);
+});
+
+// スマホの目次の開け閉め
+var log=document.getElementById('log');
+var tg=document.getElementById('logtoggle');
+tg.addEventListener('click',function(){
+  var open=log.classList.toggle('open');
+  tg.setAttribute('aria-expanded',open?'true':'false');
+});
+document.querySelectorAll('#loglist a').forEach(function(a){
+  a.addEventListener('click',function(){
+    log.classList.remove('open');
+    tg.setAttribute('aria-expanded','false');
+  });
+});
+
+// 今読んでいる章を、目次で光らせる
+var links={};
+document.querySelectorAll('#loglist a').forEach(function(a){ links[a.getAttribute('href').slice(1)]=a; });
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        Object.values(links).forEach(function(l){ l.classList.remove('on'); });
+        var l=links[e.target.id]; if(l){ l.classList.add('on'); }
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.chapter').forEach(function(s){ io.observe(s); });
+}
+</script>
+</body>
+</html>
